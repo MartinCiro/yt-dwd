@@ -12,7 +12,7 @@ Una clase Python para descargar videos en máxima calidad usando yt-dlp.
 ### 1. Clonar o descargar el proyecto
 
 ```bash
-git clone <url-del-repositorio>
+git clone https://github.com/MartinCiro/yt-dwd
 cd video-downloader
 ```
 

@@ -4,3 +4,7 @@
 *.mov
 *.flv
 *.wmv
+venv
+creditos
+*.wemb
+*.part

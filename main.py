@@ -1,8 +1,5 @@
-#!/usr/bin/env python3
-# -*- coding: utf-8 -*-
-
-import yt_dlp
-import sys
+from yt_dlp import YoutubeDL
+from sys import argv, exit
 from typing import List, Optional
 
 class VideoDownloader:
@@ -41,7 +38,7 @@ class VideoDownloader:
     def _get_video_info(self, url: str) -> Optional[dict]:
         """Obtiene información del video"""
         try:
-            with yt_dlp.YoutubeDL({'quiet': True}) as ydl:
+            with YoutubeDL({'quiet': True}) as ydl:
                 return ydl.extract_info(url, download=False)
         except Exception as e:
             print(f"❌ Error al obtener información: {e}")
@@ -65,7 +62,7 @@ class VideoDownloader:
         print(f"📊 Formato: {self.output_format.upper()} | Calidad: Máxima")
         
         try:
-            with yt_dlp.YoutubeDL(self.ydl_opts) as ydl:
+            with YoutubeDL(self.ydl_opts) as ydl:
                 ydl.download([url])
             
             print(f"✅ Descarga completada: {info.get('title', 'Video')}")
@@ -93,16 +90,16 @@ class VideoDownloader:
 
 def main():
     """Función principal"""
-    if len(sys.argv) < 2:
+    if len(argv) < 2:
         print("Uso: python descargar_videos.py <URL1> <URL2> ...")
         print("Ejemplo: python descargar_videos.py https://youtube.com/watch?v=abc123")
-        sys.exit(1)
+        exit(1)
     
     # Crear instancia del descargador (MKV por defecto)
     downloader = VideoDownloader(output_format="mkv")
     
     # Obtener URLs de los argumentos
-    urls = sys.argv[1:]
+    urls = argv[1:]
     
     # Descargar
     if len(urls) == 1:
@@ -113,10 +110,10 @@ def main():
 if __name__ == "__main__":
     # Verificar dependencias
     try:
-        import yt_dlp
+        from yt_dlp import YoutubeDL
     except ImportError:
         print("❌ yt-dlp no está instalado. Instálalo con:")
         print("pip install yt-dlp")
-        sys.exit(1)
+        exit(1)
     
     main()
